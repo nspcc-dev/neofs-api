@@ -627,9 +627,6 @@ specified as follows:
      part it has is returned.
 In this case, if `body.address` refers to TOMBSTONE or LOCK object (which
 cannot have EC parts), the query applies to it.
-Servers MUST handle requests with `meta_header.version` <= v2.27 and
-`meta_header.x_headers` containing `__NEOFS__EC_RULE_IDX` and/or
-`__NEOFS__EC_PART_IDX` keys with base-10 integer values exactly the same.
 
 
 | Field | Type | Label | Description |
