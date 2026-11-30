@@ -163,7 +163,7 @@ Section of NeoFS successful return codes.
 | Name | Number | Description |
 | ---- | ------ | ----------- |
 | OK | 0 | [**0**] Default success. Not detailed. If the server cannot match successful outcome to the code, it should use this code. |
-| INCOMPLETE | 1 | [**1**] Incomplete success, only a part of the request done which may or may not be sufficient for the client. Examples are object PUT making 2 out of 3 required replicas or distributed SEARCH getting result from 4 out of 5 nodes. |
+| INCOMPLETE | 1 | [**1**] Incomplete success, only a part of the request done which may or may not be sufficient for the client. Examples are object PUT making 2 out of 3 required replicas or distributed SEARCH getting result from 4 out of 5 nodes. Details: - [**0**] Optional underlying cause, encoded as a protobuf `Status` message. The embedded status carries the original failure code, message, and details. Its code must not belong to `SECTION_SUCCESS` (for example, it must not be `OK` or `INCOMPLETE`). |
 
 
  <!-- end enums -->
