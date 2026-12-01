@@ -3,17 +3,36 @@
 ## [Unreleased]
 
 ### Added
+
+### Changed
+
+### Removed
+
+### Deprecated
+
+## [2.29.0] - 2026-12-01
+
+### Added
+- v2 container attribute management API (#425, #450)
+- Minimum EC parts in policies (#449)
+- New Put ChunkData message (#452, #453, #458, #459)
+- New anti-replay signature scheme (#455)
 - Support for container policies with limited number of additional nodes (#451)
 - Support for container policies with `SELECT *` (#451)
 
 ### Changed
 - EigenTrustAlpha definition in network info now follows real wire format (#447)
+- Delegated tokens are bound to origin now (#454)
+- Deprecated split v1 fields are forbidden now (#462)
 - `REP 0` policy rules are explicitly forbidden now (#451)
 - `$Object:`-prefixed user attributes are explicitly unindexed for SEARCH and ignored by EACL (#461)
 
 ### Removed
+- EC GET request x-headers (#468)
 
 ### Deprecated
+- Container request signatures (#446)
+- Magic number in meta header (#455)
 - Request verification header for read-only service getters (`AccountingService.Balance`, `ContainerService.Get`, `ContainerService.List`, `ContainerService.GetExtendedACL`, `NetmapService.LocalNodeInfo`, `NetmapService.NetworkInfo`, `NetmapService.NetmapSnapshot`) (#465)
 
 ## [2.28.0] - 2026-10-22
@@ -703,4 +722,5 @@ Bump major release
 [2.26.0]: https://github.com/nspcc-dev/neofs-api/compare/v2.25.0...v2.26.0
 [2.27.0]: https://github.com/nspcc-dev/neofs-api/compare/v2.26.0...v2.27.0
 [2.28.0]: https://github.com/nspcc-dev/neofs-api/compare/v2.27.0...v2.28.0
-[Unreleased]: https://github.com/nspcc-dev/neofs-api/compare/v2.28.0...master
+[2.29.0]: https://github.com/nspcc-dev/neofs-api/compare/v2.28.0...v2.29.0
+[Unreleased]: https://github.com/nspcc-dev/neofs-api/compare/v2.29.0...master
