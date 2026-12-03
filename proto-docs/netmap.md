@@ -340,6 +340,9 @@ System parameters:
 - **WithdrawFee** \
   Fee paid for withdrawal of funds paid by the account owner.
   Value: little-endian integer. Default: 0.
+- **TombstoneLifetime** \
+  Default tombstone lifetime in the network, seconds.
+  Value: non-negative little-endian integer. Default: 0.
 
 
 | Field | Type | Label | Description |
