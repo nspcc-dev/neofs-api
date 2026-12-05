@@ -5,6 +5,7 @@
 ### Added
 
 ### Changed
+- EACL `$Object:` filter list now references the SEARCH one with explicit exceptions (#460)
 
 ### Removed
 
