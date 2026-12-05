@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Tombstone address detail for `OBJECT_ALREADY_REMOVED` status (#457)
 
 ### Changed
 

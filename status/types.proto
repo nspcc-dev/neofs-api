@@ -138,6 +138,13 @@ enum Object {
   LOCK_NON_REGULAR_OBJECT = 3;
 
   // [**2052**] Object has been marked deleted.
+  // Details:
+  // - [**0**] Address of the tombstone that deleted the object
+  //   (`neo.fs.v2.refs.Address` message in a binary protobuf format). The
+  //   tombstone belongs to the same container as the object. The detail is optional,
+  //   the server may omit it if it does not know the tombstone. Clients
+  //   should not trust it blindly: the tombstone can be fetched to check
+  //   that it really deletes the object.
   OBJECT_ALREADY_REMOVED = 4;
 
   // [**2053**] Invalid range has been requested for an object.
