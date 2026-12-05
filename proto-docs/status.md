@@ -122,7 +122,7 @@ Section of statuses for object-related operations.
 | OBJECT_NOT_FOUND | 1 | [**2049**] Object not found. |
 | LOCKED | 2 | [**2050**] Operation rejected by the object lock. |
 | LOCK_NON_REGULAR_OBJECT | 3 | [**2051**] Locking an object with a non-REGULAR type rejected. |
-| OBJECT_ALREADY_REMOVED | 4 | [**2052**] Object has been marked deleted. |
+| OBJECT_ALREADY_REMOVED | 4 | [**2052**] Object has been marked deleted. Details: - [**0**] Address of the tombstone that deleted the object (`neo.fs.v2.refs.Address` message in a binary protobuf format). The tombstone belongs to the same container as the object. The detail is optional, the server may omit it if it does not know the tombstone. Clients should not trust it blindly: the tombstone can be fetched to check that it really deletes the object. |
 | OUT_OF_RANGE | 5 | [**2053**] Invalid range has been requested for an object. |
 | QUOTA_EXCEEDED | 6 | [**2054**] Quota was exceeded; no further PUTs will be allowed within current settings. |
 
