@@ -125,30 +125,20 @@ message EACLRecord {
   // For `OBJECT` header type, keys with the `$Object:` prefix refer exclusively
   // to object header fields, and user-defined attributes with this prefix are
   // ignored during EACL evaluation. For such header fields, field 'match_type'
-  // must not be 'NOT_PRESENT'. Here is the list of fields available via this
-  // prefix:
+  // must not be 'NOT_PRESENT'. The fields available via this prefix are the
+  // ones listed for `neo.fs.v2.object.SearchFilter` with the following
+  // exceptions:
   //
-  // * $Object:version \
-  //   version
-  // * $Object:objectID \
-  //   object_id
-  // * $Object:containerID \
-  //   container_id
-  // * $Object:ownerID \
-  //   owner_id
-  // * $Object:creationEpoch \
-  //   creation_epoch
-  // * $Object:payloadLength \
-  //   payload_length
-  // * $Object:payloadHash \
-  //   payload_hash
-  // * $Object:objectType \
-  //   object_type
-  // * $Object:homomorphicHash \
-  //   homomorphic_hash
+  // * `$Object:split.parent`, `$Object:split.splitID` and
+  //   `$Object:split.first` are not available
+  // * `$Object:ROOT` and `$Object:PHY` aliases are not available
+  // * `$Object:objectID` and `$Object:containerID` are available and are not
+  //   deprecated
+  // * `$Object:homomorphicHash` (homomorphic_hash) is available, but it is
+  //   deprecated along with the field itself
   //
-  // Numeric `match_type` field can only be used with `$Object:creationEpoch`
-  // and `$Object:payloadLength` system attributes.
+  // Numeric `match_type` field can only be used with `$Object:creationEpoch`,
+  // `$Object:expirationTime` and `$Object:payloadLength` system attributes.
   //
   // Please note, that if request or response does not have object's headers of
   // full object (Range, RangeHash, Search, Delete), it will not be possible to
