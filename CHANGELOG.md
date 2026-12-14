@@ -6,6 +6,7 @@
 - Tombstone ID detail for `OBJECT_ALREADY_REMOVED` status (#457)
 
 ### Changed
+- EC info in the object structure (#475)
 
 ### Removed
 

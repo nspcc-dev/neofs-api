@@ -147,16 +147,15 @@ message PlacementPolicy {
   // contain the original payload. If its length is not divisible by
   // `data_part_num`, the last part is aligned with zero bytes. Both
   // `data_part_num` and `parity_part_num` MUST NOT be zero or exceed 64,
-  // including in total. Hashes from all parts are written in the
-  // `__NEOFS__EC_PART_HASHES` attribute of the original object's header.
+  // including in total. Hashes from all parts are set in the `ec_part_hashes`
+  // field of the original object's header.
   //
   // For each payload part, a part object is created. Original object's ID,
   // signature and header is written in `header.split.parent`,
   // `header.split.parent_signature` and `header.split.parent_header` fields
-  // correspondingly. Part index is written in the `__NEOFS__EC_PART_IDX`
-  // attribute as base-10 integer. Rule index in `PlacementPolicy.ec_rules`
-  // list is written in the `__NEOFS__EC_RULE_IDX` attribute as base-10
-  // integer.
+  // correspondingly. Part index is set in the `header.ec_part_info.part_index`
+  // field. Rule index in `PlacementPolicy.ec_rules` list is set in the
+  // `header.ec_part_info.rule_index` field.
   //
   // Each part object is stored in the container in one copy. Storage nodes are
   // selected from the network map similar to `PlacementPolicy.replicas` rules.

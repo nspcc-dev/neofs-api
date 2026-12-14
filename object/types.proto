@@ -101,6 +101,10 @@ enum MatchType {
 //   16 byte UUIDv4 used to identify the split object hierarchy parts
 // * $Object:split.first \
 //   object_id of the first part in split chain; non-acceptable for deprecated V1 split scheme
+// * $Object:ecPartInfo.ruleIndex \
+//   ec_part_info.rule_index
+// * $Object:ecPartInfo.partIndex \
+//   ec_part_info.part_index
 //
 // There are some well-known filter aliases to match objects by certain
 // properties:
@@ -250,16 +254,6 @@ message Header {
   // * __NEOFS__TICK_TOPIC \
   //   UTF-8 string topic ID that is used for object notification.
   //   DEPRECATED: attribute ignored by servers.
-  // * __NEOFS__EC_RULE_IDX \
-  //   Index of EC rule in container's `PlacementPolicy.ec_rules` according to
-  //   which the part was created. Base-10 integer.
-  // * __NEOFS__EC_PART_IDX \
-  //   Index in the EC parts into which the parent object is divided according
-  //   to `__NEOFS__EC_RULE_IDX` EC rule. Base-10 integer.
-  // * __NEOFS__EC_PART_HASHES \
-  //   Ordered list of payload hashes of EC parts into which this object is
-  //   divided. Hash function is SHA-256. Items are comma-separated, each item
-  //   is hex-encoded.
   //
   // And some well-known attributes used by applications only:
   //
@@ -343,6 +337,35 @@ message Header {
   // LOCK and TOMBSTONE objects MUST have exactly one of this field or the
   // expiration epoch attribute set.
   optional uint64 expiration_time = 13 [json_name = "expirationTime"];
+
+  // Groups information about erasure coding (EC) part produced from the parent
+  // object.
+  //
+  // `rule_index` must be in range `[0; N)` where N is a total number of
+  // container EC rules.
+  //
+  // `part_index` must be in range `[0; D+P)` where D and P are `rule_index` EC
+  // rule's number of data and parity parts correspondingly.
+  message ECPartInfo {
+    // Index of EC rule in storage policy of the container identified by
+    // `Object.header.container_id` field.
+    uint32 rule_index = 1  [json_name = "ruleIndex"];
+
+    // Index of the part in the list of produced EC parts.
+    uint32 part_index = 2  [json_name = "partIndex"];
+  }
+  // Descriptor of EC part this object is produced for. The field can be set in
+  // objects of REGULAR type only. The field MUST NOT be set along with the
+  // `ec_part_hashes` one. If object is an EC part, the field MUST be
+  // explicitly tagged even if all its fields are zero.
+  ECPartInfo ec_part_info = 14 [json_name = "ecPartInfo"];
+
+  // Ordered SHA-256 hashes of parts into which payload of this object is
+  // erasure-coded. If there are multiple EC rules, elements are concatenated
+  // in the rule order. Each element must be 32 bytes long, and all-zero values
+  // are prohibited. The field can be set in objects of REGULAR type only. The field MUST NOT be set along with the `ec_part_info`
+  // one.
+  repeated bytes ec_part_hashes = 15 [json_name = "ecPartHashes"];
 }
 
 // Object structure. Object is immutable and content-addressed. It means
