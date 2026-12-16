@@ -47,11 +47,10 @@ message Container {
   //   String of a zone for `__NEOFS__NAME`. Used as a TLD of a domain name in NNS
   //   contract. If no zone is specified, use default zone: `container`.
   // * __NEOFS__DISABLE_HOMOMORPHIC_HASHING \
-  //   Disables homomorphic hashing for the container if the value equals "true" string.
-  //   Any other values are interpreted as missing attribute. Container could be
-  //   accepted in a NeoFS network only if the global network hashing configuration
-  //   value corresponds with that attribute's value. After container inclusion, network
-  //   setting is ignored.
+  //   DEPRECATED: homomorphic hashing (Tillich-Zemor) is no longer supported
+  //   (2.23+) and this attribute is ignored. Was used to disable homomorphic
+  //   hashing for the container when set to "true" (in combination with the
+  //   deprecated `HomomorphicHashingDisabled` network configuration parameter).
   // * __NEOFS__METAINFO_CONSISTENCY \
   //   Policy rule that defines the condition under which an object is considered
   //   processed. Acceptable values and meanings:

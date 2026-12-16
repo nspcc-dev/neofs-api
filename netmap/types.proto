@@ -370,8 +370,9 @@ message NetworkConfig {
   //
   // System parameters:
   // - **AuditFee** \
-  //   Fee paid by the storage group owner to the Inner Ring member.
-  //   Value: little-endian integer. Default: 0.
+  //   DEPRECATED: audit is no longer supported (2.18+) and this parameter is
+  //   ignored. Was used for the fee paid by the storage group owner to the
+  //   Inner Ring member (little-endian integer, default: 0).
   // - **BasicIncomeRate** \
   //   Cost of storing one gigabyte of data for a period of one epoch. Paid by
   //   container owner to container nodes.
@@ -392,14 +393,19 @@ message NetworkConfig {
   //   NeoFS epoch duration measured in seconds.
   //   Value: little-endian integer. Default: 0.
   // - **HomomorphicHashingDisabled** \
-  //   Flag of disabling the homomorphic hashing of objects' payload.
-  //   Value: true if any byte != 0. Default: false.
+  //   DEPRECATED: homomorphic hashing (Tillich-Zemor) is no longer supported
+  //   (2.23+) and this parameter is ignored. Was used as a flag disabling
+  //   homomorphic hashing of objects' payload (true if any byte != 0,
+  //   default: false).
   // - **InnerRingCandidateFee** \
-  //   Fee for entrance to the Inner Ring paid by the candidate.
-  //   Value: little-endian integer. Default: 0.
+  //   DEPRECATED: Inner Ring candidate management is no longer supported and
+  //   this parameter is ignored. Was used for the fee for entrance to the
+  //   Inner Ring paid by the candidate (little-endian integer, default: 0).
   // - **MaintenanceModeAllowed** \
-  //   Flag allowing setting the MAINTENANCE state to storage nodes.
-  //   Value: true if any byte != 0. Default: false.
+  //   DEPRECATED: no longer used and ignored; setting the MAINTENANCE state to
+  //   storage nodes does not require network permission. Was used as a flag
+  //   allowing setting the MAINTENANCE state to storage nodes (true if any
+  //   byte != 0, default: false).
   // - **MaxObjectSize** \
   //   Maximum size of physically stored NeoFS object measured in bytes.
   //   Value: little-endian integer. Default: 0.
