@@ -60,6 +60,7 @@
     - [ECPartID](#neo.fs.v2.object.ECPartID)
     - [Header](#neo.fs.v2.object.Header)
     - [Header.Attribute](#neo.fs.v2.object.Header.Attribute)
+    - [Header.ECPartInfo](#neo.fs.v2.object.Header.ECPartInfo)
     - [Header.Split](#neo.fs.v2.object.Header.Split)
     - [Object](#neo.fs.v2.object.Object)
     - [SearchFilter](#neo.fs.v2.object.SearchFilter)
@@ -729,16 +730,6 @@ DEPRECATED. This field is ignored. |
 ### Message HeadResponse
 Object HEAD response.
 
-The query for a parent object's EC part locally stored on the server is
-specified as follows:
- - `body.address` is an address of the parent;
- - `meta_header.x_headers` includes `__NEOFS__EC_RULE_IDX` and
-   `__NEOFS__EC_PART_IDX` by object attribute format. Rule index MUST NOT
-   exceed container's `PlacementPolicy.ec_rules` list. Part index MUST NOT
-   exceed total part number in the indexed rule.
-In this case, if `body.address` refers to TOMBSTONE or LOCK object (which
-cannot have EC parts), the query applies to it.
-
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
@@ -1111,6 +1102,8 @@ Object Header
 | split | [Header.Split](#neo.fs.v2.object.Header.Split) |  | Position of the object in the split hierarchy |
 | session_token_v2 | [neo.fs.v2.session.SessionTokenV2](#neo.fs.v2.session.SessionTokenV2) |  | Session token V2, if it was used during Object creation. Need it to verify integrity and authenticity out of Request scope. Only one of `session_token` or `session_token_v2` can be set. |
 | expiration_time | [uint64](#uint64) | optional | Unix timestamp in seconds after which the object expires and can be deleted by GC. The object is expired when the current Unix timestamp in seconds is strictly greater than this value. Sub-second precision is not supported. If absent, the deprecated `__NEOFS__EXPIRATION_EPOCH` attribute determines expiration. If neither is present, the object never expires. This field and the expiration epoch attribute MUST NOT both be set. LOCK and TOMBSTONE objects MUST have exactly one of this field or the expiration epoch attribute set. |
+| ec_part_info | [Header.ECPartInfo](#neo.fs.v2.object.Header.ECPartInfo) |  | Descriptor of EC part this object is produced for. The field can be set in objects of REGULAR type only. The field MUST NOT be set along with the `ec_part_hashes` one. If object is an EC part, the field MUST be explicitly tagged even if all its fields are zero. |
+| ec_part_hashes | [bytes](#bytes) | repeated | Ordered SHA-256 hashes of parts into which payload of this object is erasure-coded. If there are multiple EC rules, elements are concatenated in the rule order. Each element must be 32 bytes long, and all-zero values are prohibited. The field can be set in objects of REGULAR type only. The field MUST NOT be set along with the `ec_part_info` one. |
 
 
 <a name="neo.fs.v2.object.Header.Attribute"></a>
@@ -1156,16 +1149,6 @@ that affect system behaviour:
 * __NEOFS__TICK_TOPIC \
   UTF-8 string topic ID that is used for object notification.
   DEPRECATED: attribute ignored by servers.
-* __NEOFS__EC_RULE_IDX \
-  Index of EC rule in container's `PlacementPolicy.ec_rules` according to
-  which the part was created. Base-10 integer.
-* __NEOFS__EC_PART_IDX \
-  Index in the EC parts into which the parent object is divided according
-  to `__NEOFS__EC_RULE_IDX` EC rule. Base-10 integer.
-* __NEOFS__EC_PART_HASHES \
-  Ordered list of payload hashes of EC parts into which this object is
-  divided. Hash function is SHA-256. Items are comma-separated, each item
-  is hex-encoded.
 
 And some well-known attributes used by applications only:
 
@@ -1193,6 +1176,25 @@ corresponding section in NeoFS Technical Specification.
 | ----- | ---- | ----- | ----------- |
 | key | [string](#string) |  | string key to the object attribute |
 | value | [string](#string) |  | string value of the object attribute |
+
+
+<a name="neo.fs.v2.object.Header.ECPartInfo"></a>
+
+### Message Header.ECPartInfo
+Groups information about erasure coding (EC) part produced from the parent
+object.
+
+`rule_index` must be in range `[0; N)` where N is a total number of
+container EC rules.
+
+`part_index` must be in range `[0; D+P)` where D and P are `rule_index` EC
+rule's number of data and parity parts correspondingly.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| rule_index | [uint32](#uint32) |  | Index of EC rule in storage policy of the container identified by `Object.header.container_id` field. |
+| part_index | [uint32](#uint32) |  | Index of the part in the list of produced EC parts. |
 
 
 <a name="neo.fs.v2.object.Header.Split"></a>
@@ -1273,6 +1275,10 @@ list of fields available via this prefix:
   16 byte UUIDv4 used to identify the split object hierarchy parts
 * $Object:split.first \
   object_id of the first part in split chain; non-acceptable for deprecated V1 split scheme
+* $Object:ecPartInfo.ruleIndex \
+  ec_part_info.rule_index
+* $Object:ecPartInfo.partIndex \
+  ec_part_info.part_index
 
 There are some well-known filter aliases to match objects by certain
 properties:
