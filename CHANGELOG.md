@@ -11,6 +11,7 @@
 ### Removed
 
 ### Deprecated
+- `AuditFee`, `HomomorphicHashingDisabled`, `InnerRingCandidateFee`, and `MaintenanceModeAllowed` network settings and `__NEOFS__DISABLE_HOMOMORPHIC_HASHING` container attribute (#473)
 
 ## [2.29.0] - 2026-12-01
 
