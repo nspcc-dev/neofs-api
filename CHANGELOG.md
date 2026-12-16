@@ -7,6 +7,7 @@
 
 ### Changed
 - EC info in the object structure (#475)
+- EACL `$Object:` filter list now references the SEARCH one with explicit exceptions (#460)
 
 ### Removed
 
